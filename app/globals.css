@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Default Deep Gray Focus Theme */
+  :root {
+    --bg-color: #111213;
+    --main-color: #e2b714;
+    --text-color: #d1d4da;
+    --sub-color: #535557;
+    --error-color: #ca4754;
+  }
+
+  /* Retro Matrix Hacker Theme */
+  [data-theme="matrix"] {
+    --bg-color: #000000;
+    --main-color: #00ff00;
+    --text-color: #00dd00;
+    --sub-color: #003300;
+    --error-color: #ff0033;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Courier New', Courier, monospace;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+/* Caret pulsing heartbeat transition */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.animate-blink {
+  animation: blink 1s infinite;
+}
